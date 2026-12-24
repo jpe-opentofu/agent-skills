@@ -1,0 +1,19 @@
+name: opentofu
+version: 0.1.0 # x-release-please-version
+description: OpenTofu modules, tests and state, and Terrakube operations.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - jpe-ai-agents/agent-skills/packages/core#v0
+    - antonbabenko/terraform-skill/skills/terraform-skill#f5a195992d84c8fb075b0176d666967cd07d2081 # v1.18.2
+    - TerminalSkills/skills/skills/opentofu#7e76370418c652bea0e656b351cdc1644b446fee # main
+    - hashicorp/agent-skills/plugins/terraform/skills/terraform-test#5e30fa5c867ba6777c37e4206babfd08049c396f # main
+    - hashicorp/agent-skills/plugins/terraform/skills/refactor-module#5e30fa5c867ba6777c37e4206babfd08049c396f # main
+  mcp:
+    - name: terraform
+      registry: false
+      transport: stdio
+      command: terraform-mcp-server
+      args: [stdio]
